@@ -16,6 +16,8 @@ signal released(body: Grabbable, velocity: Vector3)
 			_apply_color()
 
 var is_held := false
+## Impede captura durante fases em que a construção deve ficar bloqueada.
+@export var grab_locked := false
 
 var _hold_point: Node3D
 var _spawn_transform: Transform3D
@@ -43,10 +45,15 @@ func sync_to_hold_point() -> void:
 		return
 
 	# Sem interpolação: cola exatamente na mão no mesmo frame.
+	_apply_hold_pose()
+
+## Ponto de extensão: subclasses podem manter a própria rotação (ex.: torres
+## continuam em pé enquanto a mão está virada com a palma para baixo).
+func _apply_hold_pose() -> void:
 	global_transform = _hold_point.global_transform
 
 func grab(point: Node3D) -> void:
-	if is_held:
+	if is_held or grab_locked:
 		return
 
 	is_held = true
@@ -63,7 +70,7 @@ func grab(point: Node3D) -> void:
 	angular_velocity = Vector3.ZERO
 
 	# Entra já na mão, sem deslizar da posição antiga até o HoldPoint.
-	global_transform = point.global_transform
+	_apply_hold_pose()
 
 	grabbed.emit(self)
 

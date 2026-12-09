@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/balatro/enemies/chip_small.glb" id="2_vis"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Corredor"
+max_health = 30.0
+speed = 3.0
+base_damage = 1
+reward = 6
+color = Color(0.95, 0.35, 0.35, 1)
+radius = 0.32
+height = 0.56
+visual_scene = ExtResource("2_vis")
+visual_scale = 1.0
+roll_radius = 0.28
+bob_height = 0.07
+bob_speed = 14.0
